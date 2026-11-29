@@ -4,7 +4,7 @@
 Designed to run automatically before server restarts when TF2 is updated:
 1. Reads fresh VTables and signatures from ELF binaries / repository artifacts.
 2. Checks all GameData files across target server volumes.
-3. Automatically patches changed VTable offsets (L/W) and signatures for TF2 games.
+3. Automatically patches changed Linux VTable offsets and signatures for TF2 games.
 4. Preserves UTF-8, indentation, and comments; safely creates .bak backups.
 5. Strictly enforces pterodactyl:pterodactyl file ownership.
 6. Emits detailed Discord embed JSON summary for update notifications.
@@ -17,11 +17,11 @@ import json
 import os
 import re
 import shutil
-import struct
-import subprocess
 import sys
 import time
 from pathlib import Path
+
+from elf_vtables import read_primary_vtables
 
 # Default target server UUIDs on Node 1 / Node 2
 DEFAULT_TARGET_UUIDS = [
@@ -57,99 +57,15 @@ def get_method_short_name(name: str) -> str:
 
 
 def dump_elf_vtables(binary_path: Path, lib_name: str) -> dict[str, dict]:
-    """Extract VTables from an ELF binary (supports both 32-bit and 64-bit)."""
-    if not binary_path.exists():
-        return {}
-
-    with open(binary_path, "rb") as f:
-        hdr = f.read(5)
-        is_64 = len(hdr) >= 5 and hdr[4] == 2
-
-    ptr_size = 8 if is_64 else 4
-    unpack_fmt = "<Q" if is_64 else "<I"
-    vtable_header_offset = 16 if is_64 else 8
-
-    p = subprocess.Popen(
-        ["nm", "-C", "--defined-only", str(binary_path)],
-        stdout=subprocess.PIPE,
-        text=True,
-    )
-
-    addr_to_name: dict[int, str] = {}
-    vt_symbols: dict[str, int] = {}
-
-    for line in p.stdout:
-        parts = line.strip().split(" ", 2)
-        if len(parts) == 3:
-            try:
-                addr = int(parts[0], 16)
-            except ValueError:
-                continue
-            kind = parts[1]
-            name = parts[2]
-            if kind in ("r", "R", "d", "D") and name.startswith("vtable for "):
-                vt_symbols[name[11:]] = addr
-            elif kind.upper() in ("T", "W"):
-                addr_to_name[addr] = name
-    p.wait()
-
-    classes_data: dict[str, dict] = {}
-    with open(binary_path, "rb") as f:
-        for class_name, vt_addr in vt_symbols.items():
-            f.seek(vt_addr + vtable_header_offset)
-            funcs: list[str] = []
-
-            for _ in range(1500):
-                data = f.read(ptr_size)
-                if len(data) < ptr_size:
-                    break
-                ptr = struct.unpack(unpack_fmt, data)[0]
-                if ptr not in addr_to_name:
-                    break
-                funcs.append(addr_to_name[ptr])
-
-            if not funcs:
-                continue
-
-            vtable_rows: list[list] = []
-            windows_idx = 0
-
-            for l_idx, name in enumerate(funcs):
-                is_destructor = "::~" in name
-                if is_destructor:
-                    if l_idx > 0 and name == funcs[l_idx - 1]:
-                        vtable_rows.append([None, name])
-                        continue
-                    else:
-                        vtable_rows.append([windows_idx, name])
-                        windows_idx += 1
-                        continue
-
-                short_name = get_method_short_name(name)
-                prev_overloads = 0
-                while (l_idx - (1 + prev_overloads)) >= 0:
-                    prev_fn = funcs[l_idx - (1 + prev_overloads)]
-                    if "::~" in prev_fn or get_method_short_name(prev_fn) != short_name:
-                        break
-                    prev_overloads += 1
-
-                next_overloads = 0
-                while (l_idx + 1 + next_overloads) < len(funcs):
-                    next_fn = funcs[l_idx + 1 + next_overloads]
-                    if "::~" in next_fn or get_method_short_name(next_fn) != short_name:
-                        break
-                    next_overloads += 1
-
-                w_disp = windows_idx - prev_overloads + next_overloads
-                vtable_rows.append([w_disp, name])
-                windows_idx += 1
-
-            classes_data[class_name] = {
-                "library": lib_name,
-                "methods": vtable_rows,
-            }
-
-    return classes_data
+    classes = read_primary_vtables(binary_path, 4)
+    return {
+        class_name: {"library": lib_name, "methods": [
+            [None, next((name for name in names if name.startswith(class_name + "::")),
+                        names[0] if names else "")]
+            for names in slots
+        ]}
+        for class_name, slots in classes.items()
+    }
 
 
 def load_canonical_data(repo_dir: Path, mount_path: Path | None) -> tuple[dict, dict]:
@@ -167,6 +83,8 @@ def load_canonical_data(repo_dir: Path, mount_path: Path | None) -> tuple[dict, 
 
     # If mount_path is provided with unstripped binaries, update VTables live
     if mount_path and mount_path.exists():
+        vtables_data["schemaVersion"] = 2
+        vtables_data["classes"] = {}
         server_bin = mount_path / "tf" / "bin" / "server_srv.so"
         engine_bin = mount_path / "bin" / "engine_srv.so"
         if server_bin.exists():
@@ -183,47 +101,30 @@ def load_canonical_data(repo_dir: Path, mount_path: Path | None) -> tuple[dict, 
                     vtables_data["classes"] = {}
                 vtables_data["classes"].update(fresh_engine)
 
-    # Build fast VTable lookup dictionaries
-    # 1. Exact "ClassName::MethodName" -> { "linux": int, "windows": int }
-    # 2. Short "MethodName" -> { "linux": int, "windows": int } (if ALL candidates share the same index)
-    vtable_exact: dict[str, dict[str, int]] = {}
-    vtable_short_all: dict[str, list[tuple[str, dict[str, int]]]] = {}
+    # Only versioned catalog rows are trusted. Keep overloads and duplicate
+    # meanings out of the fallback lookup rather than guessing their slot.
+    vtable_exact = {}
+    qualified = {}
+    if vtables_data.get("schemaVersion") == 2:
+        for cls_name, cls_info in vtables_data.get("classes", {}).items():
+            for index, (_, full_sig) in enumerate(cls_info.get("methods", [])):
+                if not full_sig.startswith(cls_name + "::"):
+                    continue
+                names = (full_sig, f"{cls_name}::{get_method_short_name(full_sig)}")
+                for name in names:
+                    qualified.setdefault(name, set()).add(index)
+    for name, slots in qualified.items():
+        if len(slots) == 1:
+            vtable_exact[name] = {"linux": next(iter(slots))}
 
-    for cls_name, cls_info in vtables_data.get("classes", {}).items():
-        methods = cls_info.get("methods", [])
-        for l_idx, (w_idx, full_sig) in enumerate(methods):
-            short = get_method_short_name(full_sig)
-            indices = {"linux": l_idx}
-            if w_idx is not None:
-                indices["windows"] = w_idx
-
-            vtable_exact[f"{cls_name}::{short}"] = indices
-            vtable_exact[f"{cls_name}::{full_sig}"] = indices
-
-            if short not in vtable_short_all:
-                vtable_short_all[short] = []
-            vtable_short_all[short].append((cls_name, indices))
-
-    # Add member offsets and sizeof
+    # A member byte displacement has its own explicitly supplied provenance.
     for name, item in vtables_data.get("memberOffsets", {}).items():
-        indices: dict[str, int] = {}
-        for p in ("linux", "windows", "linux64", "windows64"):
-            val = item.get(p)
-            if val is not None and str(val).isdigit():
-                indices[p] = int(val)
+        if name in qualified:
+            continue
+        indices = {platform: int(value) for platform in ("linux", "windows", "linux64", "windows64")
+                   if (value := item.get(platform)) is not None and str(value).isdigit()}
         if indices:
             vtable_exact[name] = indices
-
-    # Filter short names: only keep short names that have a unanimous offset across classes
-    vtable_short_safe: dict[str, dict[str, int]] = {}
-    for short, candidates in vtable_short_all.items():
-        if len(candidates) == 1:
-            vtable_short_safe[short] = candidates[0][1]
-        else:
-            # Check if all candidates share the same linux/windows indices
-            first_idx = candidates[0][1]
-            if all(c[1] == first_idx for c in candidates):
-                vtable_short_safe[short] = first_idx
 
     # Build signature lookup dictionary
     signatures_map: dict[str, dict[str, str]] = {}
@@ -253,7 +154,7 @@ def load_canonical_data(repo_dir: Path, mount_path: Path | None) -> tuple[dict, 
 
     return {
         "vtable_exact": vtable_exact,
-        "vtable_short": vtable_short_safe,
+        "vtable_short": {},
     }, signatures_map
 
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -22,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--repo-dir", type=Path, default=Path(__file__).resolve().parents[1],
                         help="Path to repository root")
     parser.add_argument("--build-id", default="", help="Game build ID or version label")
-    parser.add_argument("--discord-summary-file", type=Path, default=Path("/tmp/gamedata_discord_msg.json"),
+    parser.add_argument("--discord-summary-file", type=Path,
                         help="Path to discord summary json emitted by sync-server-gamedata.py")
     parser.add_argument("--git-push", action="store_true", help="Commit and push changes if updated")
     parser.add_argument("--dry-run", action="store_true", help="Only parse and report, do not write files")
@@ -240,6 +241,9 @@ def record_updates_history(
 
     existing_updates = [u for u in history.get("updates", []) if u.get("buildId") != build_id]
 
+    tables_path = history_path.with_name("tf2-vtables.json")
+    tables = json.loads(tables_path.read_text(encoding="utf-8")) if tables_path.exists() else {}
+    classes = tables.get("classes", {})
     new_update = {
         "buildId": build_id or "auto",
         "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -247,8 +251,8 @@ def record_updates_history(
         "description": "Синхронизация смещений и оффсетов после официального обновления Valve",
         "stats": {
             "signaturesCount": 61569,
-            "vtablesCount": 232270,
-            "classesCount": 3391,
+            "vtablesCount": sum(len(table["methods"]) for table in classes.values()),
+            "classesCount": len(classes),
             "serverSignatures": stats_server.get("linux_updated", 0) + stats_server.get("linux64_updated", 0),
             "engineSignatures": stats_engine.get("linux_updated", 0) + stats_engine.get("linux64_updated", 0),
             "totalChanged": total_changed + len(changes),
@@ -365,20 +369,24 @@ def main() -> int:
         except Exception as err:
             print(f"[-] Warning: Failed to read discord summary {summary_file}: {err}", file=sys.stderr)
 
-    # Dump VTables if 32-bit binaries provided (BEFORE recording history & git commit)
+    # Refuse publication if VTable extraction fails. Compare versioned snapshots
+    # only, since older snapshots used a different ELF address calculation.
     if (args.server32 or args.engine32) and not args.dry_run:
-        try:
-            dump_script = repo_dir / "tools" / "dump-tf2-vtables.py"
-            if dump_script.exists():
-                print("[*] Updating VTables dump...")
-                cmd = [sys.executable, str(dump_script)]
-                if args.server32:
-                    cmd.extend(["--server", str(args.server32)])
-                if args.engine32:
-                    cmd.extend(["--engine", str(args.engine32)])
-                subprocess.run(cmd, check=True)
-        except Exception as e:
-            print(f"[!] Warning: failed to dump VTables: {e}", file=sys.stderr)
+        dump_script = Path(__file__).with_name("dump-tf2-vtables.py")
+        tables_path = repo_dir / "artifacts" / "tf2-vtables.json"
+        previous = json.loads(tables_path.read_text(encoding="utf-8")) if tables_path.exists() else {}
+        command = [sys.executable, str(dump_script), "--out", str(tables_path)]
+        if args.server32:
+            command.extend(["--server", str(args.server32)])
+        if args.engine32:
+            command.extend(["--engine", str(args.engine32)])
+        subprocess.run(command, check=True)
+        if previous.get("schemaVersion") == 2 and args.server32 and args.engine32:
+            spec = importlib.util.spec_from_file_location("dump_tf2_vtables", dump_script)
+            dumper = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(dumper)
+            current = json.loads(tables_path.read_text(encoding="utf-8"))
+            changed_samples.extend(dumper.vtable_changes(previous, current))
 
     # Record history
     history_file = repo_dir / "artifacts" / "tf2-updates-history.json"

@@ -10,8 +10,8 @@
       "description": "Синхронизация смещений и оффсетов после официального обновления Valve",
       "stats": {
         "signaturesCount": 61569,
-        "vtablesCount": 232270,
-        "classesCount": 3391,
+        "vtablesCount": 244740,
+        "classesCount": 3779,
         "serverSignatures": 102965,
         "engineSignatures": 0,
         "totalChanged": 102965
@@ -26,175 +26,3213 @@
       "description": "Синхронизация смещений и оффсетов после официального обновления Valve",
       "stats": {
         "signaturesCount": 61569,
-        "vtablesCount": 232270,
-        "classesCount": 3391,
+        "vtablesCount": 244735,
+        "classesCount": 3778,
         "serverSignatures": 105181,
         "engineSignatures": 15362,
-        "totalChanged": 120561
+        "totalChanged": 120943
       },
-      "sampleCount": 18,
+      "sampleCount": 400,
       "sampleChanges": [
         {
-          "type": "offset",
-          "name": "CBaseAnimating::GetSequenceGroundSpeed",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "204",
-          "newValue": "110",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "CBaseAnimating::GetSequenceGroundSpeed",
+          "type": "vtable",
+          "name": "CGameRules::AIClassText(int)",
           "library": "server",
           "platform": "linux",
-          "oldValue": "205",
-          "newValue": "110",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "103",
+          "newValue": "104"
         },
         {
-          "type": "offset",
-          "name": "SetWinningTeam",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "165",
-          "newValue": "6",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "SetWinningTeam",
+          "type": "vtable",
+          "name": "CGameRules::AdjustPlayerDamageInflicted(float)",
           "library": "server",
           "platform": "linux",
-          "oldValue": "166",
-          "newValue": "6",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "85",
+          "newValue": "86"
         },
         {
-          "type": "offset",
-          "name": "CEconEntity::TranslateViewmodelHandActivityInternal",
+          "type": "vtable",
+          "name": "CGameRules::AdjustPlayerDamageTaken(CTakeDamageInfo*)",
           "library": "server",
           "platform": "linux",
-          "oldValue": "236",
-          "newValue": "172",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "86",
+          "newValue": "87"
         },
         {
-          "type": "offset",
-          "name": "CEconEntity::TranslateViewmodelHandActivityInternal",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "235",
-          "newValue": "172",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "IsHolidayActive",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "139",
-          "newValue": "52",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "IsHolidayActive",
+          "type": "vtable",
+          "name": "CGameRules::AllowAutoTargetCrosshair()",
           "library": "server",
           "platform": "linux",
-          "oldValue": "140",
-          "newValue": "52",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "78",
+          "newValue": "79"
         },
         {
-          "type": "offset",
-          "name": "CBaseEntity::Deflected",
+          "type": "vtable",
+          "name": "CGameRules::CanEntityBeUsePushed(CBaseEntity*)",
           "library": "server",
           "platform": "linux",
-          "oldValue": "161",
-          "newValue": "20",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "128",
+          "newValue": "129"
         },
         {
-          "type": "offset",
-          "name": "CBaseEntity::Deflected",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "160",
-          "newValue": "20",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "CBaseEntity::VPhysicsUpdate",
+          "type": "vtable",
+          "name": "CGameRules::CanHaveAmmo(CBaseCombatCharacter*, char const*)",
           "library": "server",
           "platform": "linux",
-          "oldValue": "165",
-          "newValue": "24",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "99",
+          "newValue": "100"
         },
         {
-          "type": "offset",
-          "name": "CBaseEntity::VPhysicsUpdate",
+          "type": "vtable",
+          "name": "CGameRules::CanHaveAmmo(CBaseCombatCharacter*, int)",
           "library": "server",
-          "platform": "windows",
-          "oldValue": "164",
-          "newValue": "24",
-          "details": "Смещение поля структуры (windows)"
+          "platform": "linux",
+          "oldValue": "98",
+          "newValue": "99"
         },
         {
-          "type": "offset",
-          "name": "CTFPlayer::GetMaxHealth",
+          "type": "vtable",
+          "name": "CGameRules::CanHavePlayerItem(CBasePlayer*, CBaseCombatWeapon*)",
           "library": "server",
-          "platform": "windows",
+          "platform": "linux",
+          "oldValue": "87",
+          "newValue": "88"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ChangePlayerTeam(CBasePlayer*, char const*, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "115",
+          "newValue": "116"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::CheckChatText(CBasePlayer*, char*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "111",
+          "newValue": "112"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::CheckHaptics(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "43",
+          "newValue": "44"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ClientCommand(CBaseEntity*, CCommand const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "79",
+          "newValue": "80"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ClientSettingsChanged(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "80",
+          "newValue": "81"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ClientSpawned(edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "138",
+          "newValue": "139"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::CreateCustomNetworkStringTables()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "129",
+          "newValue": "130"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::CreateStandardEntities()",
+          "library": "server",
+          "platform": "linux",
           "oldValue": "123",
-          "newValue": "36",
-          "details": "Смещение поля структуры (windows)"
+          "newValue": "124"
         },
         {
-          "type": "offset",
-          "name": "CTFPlayer::GetMaxHealth",
+          "type": "vtable",
+          "name": "CGameRules::EndGameFrame()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "49",
+          "newValue": "50"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::EndMultiplayerGame()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "121",
+          "newValue": "122"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::FPlayerCanTakeDamage(CBasePlayer*, CBaseEntity*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "64",
+          "newValue": "65"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::FlHEVChargerRechargeTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "105",
+          "newValue": "106"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::FlPlayerFallDeathDoesScreenFade(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "70",
+          "newValue": "71"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetAmmoQuantityScale(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "101",
+          "newValue": "102"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetAutoAimMode()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "67",
+          "newValue": "68"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetAutoAimScale(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "66",
+          "newValue": "67"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetChatFormat(bool, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "126",
+          "newValue": "127"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetChatLocation(bool, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "125",
+          "newValue": "126"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetChatPrefix(bool, CBasePlayer*)",
           "library": "server",
           "platform": "linux",
           "oldValue": "124",
-          "newValue": "36",
-          "details": "Смещение поля структуры (linux)"
+          "newValue": "125"
         },
         {
-          "type": "offset",
-          "name": "CTFProjectile_Jar::GetDamage",
+          "type": "vtable",
+          "name": "CGameRules::GetDamageCustomString(CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "84",
+          "newValue": "85"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetGameDescription()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "59",
+          "newValue": "60"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetGameType()",
           "library": "server",
           "platform": "linux",
           "oldValue": "136",
-          "newValue": "180",
-          "details": "Смещение поля структуры (linux)"
+          "newValue": "137"
         },
         {
-          "type": "offset",
-          "name": "CTFProjectile_Jar::GetDamage",
-          "library": "server",
-          "platform": "windows",
-          "oldValue": "135",
-          "newValue": "180",
-          "details": "Смещение поля структуры (windows)"
-        },
-        {
-          "type": "offset",
-          "name": "CWeaponMedigun::ItemPostFrame",
+          "type": "vtable",
+          "name": "CGameRules::GetGameTypeName()",
           "library": "server",
           "platform": "linux",
-          "oldValue": "279",
-          "newValue": "14",
-          "details": "Смещение поля структуры (linux)"
+          "oldValue": "135",
+          "newValue": "136"
         },
         {
-          "type": "offset",
-          "name": "CWeaponMedigun::ItemPostFrame",
+          "type": "vtable",
+          "name": "CGameRules::GetIndexedTeamName(int)",
           "library": "server",
-          "platform": "windows",
-          "oldValue": "278",
-          "newValue": "14",
-          "details": "Смещение поля структуры (windows)"
+          "platform": "linux",
+          "oldValue": "113",
+          "newValue": "114"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetPlayerSpawnSpot(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "76",
+          "newValue": "77"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetSkillLevel()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "51",
+          "newValue": "52"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetTaggedConVarList(KeyValues*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "42",
+          "newValue": "43"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::GetTeamIndex(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "112",
+          "newValue": "113"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::HasSavedConvar(string_t)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "145",
+          "newValue": "146"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::InitDefaultAIRelationships()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "102",
+          "newValue": "103"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsHolidayActive(int) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "140",
+          "newValue": "141"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsManualMapChangeOkay(char const**)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "141",
+          "newValue": "142"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsOfficialMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "146",
+          "newValue": "147"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsSkillLevel(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "50",
+          "newValue": "51"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsSpawnPointValid(CBaseEntity*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "77",
+          "newValue": "78"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsTeamplay()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "57",
+          "newValue": "58"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::IsValidTeam(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "114",
+          "newValue": "115"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::LevelShutdown()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "44",
+          "newValue": "45"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::MarkAchievement(IRecipientFilter&, char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "130",
+          "newValue": "131"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::OnFileReceived(char const*, unsigned int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "139",
+          "newValue": "140"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::OnNavMeshLoad()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "132",
+          "newValue": "133"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::OnSkillLevelChanged(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "52",
+          "newValue": "53"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::PlayFootstepSounds(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "119",
+          "newValue": "120"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::PlayTextureSounds()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "118",
+          "newValue": "119"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::Precache()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "45",
+          "newValue": "46"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ProcessVerboseLogOutput()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "134",
+          "newValue": "135"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::RadiusDamage(CTakeDamageInfo const&, Vector const&, float, int, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "69",
+          "newValue": "70"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::RefreshSkillData(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "46",
+          "newValue": "47"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::RegisterScriptFunctions()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "142",
+          "newValue": "143"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ResetMapCycleTimeStamp()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "131",
+          "newValue": "132"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::RevertSavedConvars()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "144",
+          "newValue": "145"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::SaveConvar(ConVarRef const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "143",
+          "newValue": "144"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::SetDefaultPlayerTeam(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "116",
+          "newValue": "117"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::SetSkillLevel(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "53",
+          "newValue": "54"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ShouldAutoAim(CBasePlayer*, edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "65",
+          "newValue": "66"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ShouldBurningPropsEmitLight()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "127",
+          "newValue": "128"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ShouldDrawHeadLabels()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "137",
+          "newValue": "138"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::ShouldUseRobustRadiusDamage(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "68",
+          "newValue": "69"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::Status(void (*)(char const*, ...))",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "41",
+          "newValue": "42"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::TacticalMissionManagerFactory()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "133",
+          "newValue": "134"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::UpdateClientData(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "117",
+          "newValue": "118"
+        },
+        {
+          "type": "vtable",
+          "name": "CGameRules::WeaponTraceEntity(CBaseEntity*, Vector const&, Vector const&, unsigned int, CGameTrace*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "122",
+          "newValue": "123"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CCondition::BSerializeToMsg(CSOItemCriteriaCondition&) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "6",
+          "newValue": "7"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CFloatCondition::BInternalEvaluate(KeyValues*) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "7",
+          "newValue": "8"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CFloatCondition::BSerializeToMsg(CSOItemCriteriaCondition&) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "6",
+          "newValue": "7"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CSetCondition::BInternalEvaluate(KeyValues*) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "7",
+          "newValue": "8"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CSetCondition::BSerializeToMsg(CSOItemCriteriaCondition&) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "6",
+          "newValue": "7"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CStringCondition::BInternalEvaluate(KeyValues*) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "7",
+          "newValue": "8"
+        },
+        {
+          "type": "vtable",
+          "name": "CItemSelectionCriteria::CStringCondition::BSerializeToMsg(CSOItemCriteriaCondition&) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "6",
+          "newValue": "7"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::AllowAutoTargetCrosshair()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "78",
+          "newValue": "79"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::CanHavePlayerItem(CBasePlayer*, CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "87",
+          "newValue": "88"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ChangeLevel()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "156",
+          "newValue": "157"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ClientCommand(CBaseEntity*, CCommand const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "79",
+          "newValue": "80"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ClientConnected(edict_t*, char const*, char const*, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "60",
+          "newValue": "61"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ClientDisconnected(edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "62",
+          "newValue": "63"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ClientSettingsChanged(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "80",
+          "newValue": "81"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::DeadPlayerAmmo(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "107",
+          "newValue": "108"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::DeadPlayerWeapons(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "106",
+          "newValue": "107"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::DeathNotice(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "83",
+          "newValue": "84"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::EndMultiplayerGame()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "121",
+          "newValue": "122"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FAllowFlashlight()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "54",
+          "newValue": "55"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FPlayerCanTakeDamage(CBasePlayer*, CBaseEntity*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "64",
+          "newValue": "65"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FShouldSwitchWeapon(CBasePlayer*, CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "55",
+          "newValue": "56"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlHEVChargerRechargeTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "105",
+          "newValue": "106"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlHealthChargerRechargeTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "104",
+          "newValue": "105"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlItemRespawnTime(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "95",
+          "newValue": "96"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlPlayerFallDamage(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "63",
+          "newValue": "64"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlPlayerSpawnTime(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "75",
+          "newValue": "76"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlWeaponRespawnTime(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "89",
+          "newValue": "90"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::FlWeaponTryRespawn(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "90",
+          "newValue": "91"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetDeathScorer(CBaseEntity*, CBaseEntity*, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "147",
+          "newValue": "148"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetLastMajorEventTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "155",
+          "newValue": "156"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetNextLevelName(char*, int, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "152",
+          "newValue": "153"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetPlayerSpawnSpot(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "76",
+          "newValue": "77"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetTaggedConVarList(KeyValues*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "42",
+          "newValue": "43"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GetTeamID(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "108",
+          "newValue": "109"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::GoToIntermission()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "157",
+          "newValue": "158"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::HandleTimeLimitChange()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "149",
+          "newValue": "150"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::IPointsForKill(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "81",
+          "newValue": "82"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::InitCustomResponseRulesDicts()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "150",
+          "newValue": "151"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::InitHUD(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "61",
+          "newValue": "62"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::IsCoOp()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "58",
+          "newValue": "59"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::IsManualMapChangeOkay(char const**)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "141",
+          "newValue": "142"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ItemShouldRespawn(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "94",
+          "newValue": "95"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::LoadMapCycleFile()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "158",
+          "newValue": "159"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::LoadMapCycleFileIntoVector(char const*, CUtlVector<char*, CUtlMemory<char*, int> >&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "153",
+          "newValue": "154"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayFootstepSounds(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "119",
+          "newValue": "120"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayTextureSounds()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "118",
+          "newValue": "119"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerCanHearChat(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "110",
+          "newValue": "111"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerGotAmmo(CBaseCombatCharacter*, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "100",
+          "newValue": "101"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerGotItem(CBasePlayer*, CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "93",
+          "newValue": "94"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerKilled(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "82",
+          "newValue": "83"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerRelationship(CBaseEntity*, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "109",
+          "newValue": "110"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerSpawn(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "72",
+          "newValue": "73"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::PlayerThink(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "73",
+          "newValue": "74"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::RefreshSkillData(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "46",
+          "newValue": "47"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ResetMapCycleTimeStamp()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "131",
+          "newValue": "132"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ShouldDrawHeadLabels()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "137",
+          "newValue": "138"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::ShutdownCustomResponseRulesDicts()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "151",
+          "newValue": "152"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "47",
+          "newValue": "48"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::UseSuicidePenalty()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "154",
+          "newValue": "155"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::VecItemRespawnAngles(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "97",
+          "newValue": "98"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::VecItemRespawnSpot(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "96",
+          "newValue": "97"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::VecWeaponRespawnSpot(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "91",
+          "newValue": "92"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::VoiceCommand(CBaseMultiplayerPlayer*, int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "148",
+          "newValue": "149"
+        },
+        {
+          "type": "vtable",
+          "name": "CMultiplayRules::WeaponShouldRespawn(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "88",
+          "newValue": "89"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::AllowAutoTargetCrosshair()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "78",
+          "newValue": "79"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::ClientConnected(edict_t*, char const*, char const*, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "60",
+          "newValue": "61"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::DeadPlayerAmmo(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "107",
+          "newValue": "108"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::DeadPlayerWeapons(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "106",
+          "newValue": "107"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FAllowFlashlight()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "54",
+          "newValue": "55"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FAllowNPCs()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "120",
+          "newValue": "121"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FShouldSwitchWeapon(CBasePlayer*, CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "55",
+          "newValue": "56"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FlHealthChargerRechargeTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "104",
+          "newValue": "105"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FlPlayerFallDamage(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "63",
+          "newValue": "64"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FlPlayerSpawnTime(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "75",
+          "newValue": "76"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::FlWeaponTryRespawn(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "90",
+          "newValue": "91"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::GetAutoAimMode()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "67",
+          "newValue": "68"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::GetTeamID(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "108",
+          "newValue": "109"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::IPointsForKill(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "81",
+          "newValue": "82"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::ItemShouldRespawn(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "94",
+          "newValue": "95"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::PlayerCanHearChat(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "110",
+          "newValue": "111"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::PlayerGotAmmo(CBaseCombatCharacter*, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "100",
+          "newValue": "101"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::PlayerRelationship(CBaseEntity*, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "109",
+          "newValue": "110"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "47",
+          "newValue": "48"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::VecItemRespawnAngles(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "97",
+          "newValue": "98"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::VecItemRespawnSpot(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "96",
+          "newValue": "97"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::VecWeaponRespawnSpot(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "91",
+          "newValue": "92"
+        },
+        {
+          "type": "vtable",
+          "name": "CSingleplayRules::WeaponShouldRespawn(CBaseCombatWeapon*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "88",
+          "newValue": "89"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::Activate()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "244",
+          "newValue": "245"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::AllowDamage(CBaseEntity*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "71",
+          "newValue": "72"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BHavePlayers()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "231",
+          "newValue": "232"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BIsManagedMatchEndImminent()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "203",
+          "newValue": "204"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BalanceTeams(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "181",
+          "newValue": "182"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BetweenRounds_End()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "208",
+          "newValue": "209"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BetweenRounds_Start()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "207",
+          "newValue": "208"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BetweenRounds_Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "209",
+          "newValue": "210"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BonusStateThink()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "206",
+          "newValue": "207"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::BroadcastSound(int, char const*, int, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "221",
+          "newValue": "222"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CanChangelevelBecauseOfTimeLimit()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "228",
+          "newValue": "229"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CanGoToStalemate()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "229",
+          "newValue": "230"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CanHaveAmmo(CBaseCombatCharacter*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "98",
+          "newValue": "99"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CheckRespawnWaves()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "234",
+          "newValue": "235"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CheckWinLimit(bool, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "227",
+          "newValue": "228"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CleanUpMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "233",
+          "newValue": "234"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ClientCommand(CBaseEntity*, CCommand const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "79",
+          "newValue": "80"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ClientConnected(edict_t*, char const*, char const*, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "60",
+          "newValue": "61"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ClientDisconnected(edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "62",
+          "newValue": "63"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ClientSettingsChanged(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "80",
+          "newValue": "81"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ClientSpawned(edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "138",
+          "newValue": "139"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CollectCapturePoints(CBasePlayer*, CUtlVector<CTeamControlPoint*, CUtlMemory<CTeamControlPoint*, int> >*) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "245",
+          "newValue": "246"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CollectDefendPoints(CBasePlayer*, CUtlVector<CTeamControlPoint*, CUtlMemory<CTeamControlPoint*, int> >*) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "246",
+          "newValue": "247"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::CreateStandardEntities()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "123",
+          "newValue": "124"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::DeathNotice(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "83",
+          "newValue": "84"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::DeathNotice(CBasePlayer*, CTakeDamageInfo const&, char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "249",
+          "newValue": "250"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FPlayerCanTakeDamage(CBasePlayer*, CBaseEntity*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "64",
+          "newValue": "65"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FillOutTeamplayRoundWinEvent(IGameEvent*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "218",
+          "newValue": "219"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FireGameEvent(IGameEvent*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "191",
+          "newValue": "192"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FlItemRespawnTime(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "95",
+          "newValue": "96"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FlPlayerFallDamage(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "63",
+          "newValue": "64"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FlPlayerFallDeathDoesScreenFade(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "70",
+          "newValue": "71"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::FlagsMayBeCapped()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "247",
+          "newValue": "248"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetAutoAimMode()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "67",
+          "newValue": "68"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetBonusRoundTime(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "189",
+          "newValue": "190"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetCaptureValueForPlayer(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "159",
+          "newValue": "160"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetChatFormat(bool, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "126",
+          "newValue": "127"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetDeathScorer(CBaseEntity*, CBaseEntity*, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "147",
+          "newValue": "148"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetGameDescription()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "59",
+          "newValue": "60"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetGameType()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "136",
+          "newValue": "137"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetGameTypeName()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "135",
+          "newValue": "136"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetPlayerSpawnSpot(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "76",
+          "newValue": "77"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetRespawnTimeScalar(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "177",
+          "newValue": "178"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetRespawnWaveMaxLength(int, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "178",
+          "newValue": "179"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetStalemateSong(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "236",
+          "newValue": "237"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GetTaggedConVarList(KeyValues*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "42",
+          "newValue": "43"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::GoToIntermission()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "157",
+          "newValue": "158"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::HandleScrambleTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "173",
+          "newValue": "174"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::HandleSwitchTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "170",
+          "newValue": "171"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::HandleTeamScoreModify(int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "184",
+          "newValue": "185"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::HasPassedMinRespawnTime(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "176",
+          "newValue": "177"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::InitCustomResponseRulesDicts()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "150",
+          "newValue": "151"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::InitTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "230",
+          "newValue": "231"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::InternalHandleTeamWin(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "241",
+          "newValue": "242"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsHolidayActive(int) const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "140",
+          "newValue": "141"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsInArenaMode() const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "185",
+          "newValue": "186"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsInItemTestingMode()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "188",
+          "newValue": "189"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsInKothMode() const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "186",
+          "newValue": "187"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsInTraining()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "187",
+          "newValue": "188"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsOfficialMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "146",
+          "newValue": "147"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::IsValveMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "213",
+          "newValue": "214"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ItemShouldRespawn(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "94",
+          "newValue": "95"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::LevelShutdown()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "44",
+          "newValue": "45"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::LoadMapCycleFile()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "158",
+          "newValue": "159"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::LoadMapCycleFileIntoVector(char const*, CUtlVector<char*, CUtlMemory<char*, int> >&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "153",
+          "newValue": "154"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::LoseSongName(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "238",
+          "newValue": "239"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::OnFileReceived(char const*, unsigned int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "139",
+          "newValue": "140"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::OnNavMeshLoad()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "132",
+          "newValue": "133"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlaySpecialCapSounds(int, CTeamControlPoint*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "220",
+          "newValue": "221"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayTrainCaptureAlert(CTeamControlPoint*, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "219",
+          "newValue": "220"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayWinSong(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "235",
+          "newValue": "236"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayerKilled(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "82",
+          "newValue": "83"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayerKilledCheckAchievements(CTFPlayer*, CTFPlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "248",
+          "newValue": "249"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayerMayBlockPoint(CBasePlayer*, int, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "162",
+          "newValue": "163"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PlayerMayCapturePoint(CBasePlayer*, int, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "161",
+          "newValue": "162"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PointsMayAlwaysBeBlocked()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "174",
+          "newValue": "175"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PointsMayBeCaptured()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "163",
+          "newValue": "164"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PreRound_End()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "211",
+          "newValue": "212"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PreRound_Start()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "210",
+          "newValue": "211"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::Precache()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "45",
+          "newValue": "46"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::PreviousRoundEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "196",
+          "newValue": "197"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ProcessVerboseLogOutput()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "134",
+          "newValue": "135"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RadiusDamage(CTakeDamageInfo const&, Vector const&, float, int, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "69",
+          "newValue": "70"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RecalculateControlPointState()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "222",
+          "newValue": "223"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RegisterScriptFunctions()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "142",
+          "newValue": "143"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RespawnPlayers(bool, bool, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "216",
+          "newValue": "217"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RespawnTeam(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "239",
+          "newValue": "240"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RestartTournament()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "214",
+          "newValue": "215"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RestoreActiveTimer()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "240",
+          "newValue": "241"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RoundCleanupShouldIgnore(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "192",
+          "newValue": "193"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::RoundRespawn()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "232",
+          "newValue": "233"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SendTeamScoresEvent()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "197",
+          "newValue": "198"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SendWinPanelInfo(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "198",
+          "newValue": "199"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetRoundOverlayDetails()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "217",
+          "newValue": "218"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetSetup(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "202",
+          "newValue": "203"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetStalemate(int, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "167",
+          "newValue": "168"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetWinningTeam(int, int, bool, bool, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "166",
+          "newValue": "167"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnBonusEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "205",
+          "newValue": "206"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnBonusStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "204",
+          "newValue": "205"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnRoundRunning()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "195",
+          "newValue": "196"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnRoundStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "194",
+          "newValue": "195"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnStalemateEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "201",
+          "newValue": "202"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupOnStalemateStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "200",
+          "newValue": "201"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::SetupSpawnPointsForRound()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "199",
+          "newValue": "200"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldBalanceTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "182",
+          "newValue": "183"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldCreateEntity(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "193",
+          "newValue": "194"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldDrawHeadLabels()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "137",
+          "newValue": "138"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldRespawnQuickly(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "179",
+          "newValue": "180"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldScorePerRound()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "212",
+          "newValue": "213"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldScrambleTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "172",
+          "newValue": "173"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldSkipAutoScramble()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "223",
+          "newValue": "224"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldSwitchTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "169",
+          "newValue": "170"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShouldWaitToStartRecording()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "224",
+          "newValue": "225"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShowRoundInfoPanel(CTFPlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "243",
+          "newValue": "244"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::ShutdownCustomResponseRulesDicts()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "151",
+          "newValue": "152"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::Status(void (*)(char const*, ...))",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "41",
+          "newValue": "42"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::StopWatchModeThink()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "183",
+          "newValue": "184"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::StopWatchShouldBeTimedWin()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "225",
+          "newValue": "226"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::TacticalMissionManagerFactory()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "133",
+          "newValue": "134"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::TeamMayCapturePoint(int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "160",
+          "newValue": "161"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "47",
+          "newValue": "48"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::TimerMayExpire()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "165",
+          "newValue": "166"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::TournamentModeCanEndWithTimelimit()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "215",
+          "newValue": "216"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::UseSuicidePenalty()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "154",
+          "newValue": "155"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::VecItemRespawnAngles(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "97",
+          "newValue": "98"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::VecItemRespawnSpot(CItem*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "96",
+          "newValue": "97"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::VoiceCommand(CBaseMultiplayerPlayer*, int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "148",
+          "newValue": "149"
+        },
+        {
+          "type": "vtable",
+          "name": "CTFGameRules::WinSongName(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "237",
+          "newValue": "238"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::AllowWaitingForPlayers()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "226",
+          "newValue": "227"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BHavePlayers()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "231",
+          "newValue": "232"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BalanceTeams(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "181",
+          "newValue": "182"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BetweenRounds_End()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "208",
+          "newValue": "209"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BetweenRounds_Start()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "207",
+          "newValue": "208"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BetweenRounds_Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "209",
+          "newValue": "210"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BonusStateThink()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "206",
+          "newValue": "207"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::BroadcastSound(int, char const*, int, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "221",
+          "newValue": "222"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CanChangelevelBecauseOfTimeLimit()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "228",
+          "newValue": "229"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CanGoToStalemate()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "229",
+          "newValue": "230"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CheckChatText(CBasePlayer*, char*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "111",
+          "newValue": "112"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CheckRespawnWaves()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "234",
+          "newValue": "235"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CheckWinLimit(bool, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "227",
+          "newValue": "228"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::CleanUpMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "233",
+          "newValue": "234"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::FillOutTeamplayRoundWinEvent(IGameEvent*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "218",
+          "newValue": "219"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::FireGameEvent(IGameEvent*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "191",
+          "newValue": "192"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetBonusRoundTime(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "189",
+          "newValue": "190"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetLastMajorEventTime()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "155",
+          "newValue": "156"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetNextRespawnWave(int, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "175",
+          "newValue": "176"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetPostMatchPeriod()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "190",
+          "newValue": "191"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetRespawnTimeScalar(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "177",
+          "newValue": "178"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetRespawnWaveMaxLength(int, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "178",
+          "newValue": "179"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetStalemateSong(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "236",
+          "newValue": "237"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GetWinningTeam()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "180",
+          "newValue": "181"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::GoToIntermission()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "157",
+          "newValue": "158"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::HandleTeamScoreModify(int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "184",
+          "newValue": "185"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::HandleTimeLimitChange()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "149",
+          "newValue": "150"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::HasPassedMinRespawnTime(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "176",
+          "newValue": "177"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::HaveCheatsBeenEnabledDuringLevel()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "242",
+          "newValue": "243"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::InitTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "230",
+          "newValue": "231"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::InternalHandleTeamWin(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "241",
+          "newValue": "242"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::IsInArenaMode() const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "185",
+          "newValue": "186"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::IsInItemTestingMode()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "188",
+          "newValue": "189"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::IsInKothMode() const",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "186",
+          "newValue": "187"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::IsInTraining()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "187",
+          "newValue": "188"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::IsValveMap()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "213",
+          "newValue": "214"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::LoseSongName(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "238",
+          "newValue": "239"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PlaySpecialCapSounds(int, CTeamControlPoint*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "220",
+          "newValue": "221"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PlayTrainCaptureAlert(CTeamControlPoint*, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "219",
+          "newValue": "220"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PlayWinSong(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "235",
+          "newValue": "236"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PointsMayBeCaptured()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "163",
+          "newValue": "164"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PreRound_End()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "211",
+          "newValue": "212"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PreRound_Start()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "210",
+          "newValue": "211"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::PreviousRoundEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "196",
+          "newValue": "197"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RecalculateControlPointState()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "222",
+          "newValue": "223"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RespawnPlayers(bool, bool, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "216",
+          "newValue": "217"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RespawnTeam(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "239",
+          "newValue": "240"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RestartTournament()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "214",
+          "newValue": "215"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RestoreActiveTimer()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "240",
+          "newValue": "241"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RoundCleanupShouldIgnore(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "192",
+          "newValue": "193"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::RoundRespawn()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "232",
+          "newValue": "233"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SendTeamScoresEvent()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "197",
+          "newValue": "198"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SendWinPanelInfo(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "198",
+          "newValue": "199"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetLastCapPointChanged(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "164",
+          "newValue": "165"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetRoundOverlayDetails()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "217",
+          "newValue": "218"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetSetup(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "202",
+          "newValue": "203"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetStalemate(int, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "167",
+          "newValue": "168"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetWinningTeam(int, int, bool, bool, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "166",
+          "newValue": "167"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnBonusEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "205",
+          "newValue": "206"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnBonusStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "204",
+          "newValue": "205"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnRoundRunning()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "195",
+          "newValue": "196"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnRoundStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "194",
+          "newValue": "195"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnStalemateEnd()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "201",
+          "newValue": "202"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupOnStalemateStart()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "200",
+          "newValue": "201"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::SetupSpawnPointsForRound()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "199",
+          "newValue": "200"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldBalanceTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "182",
+          "newValue": "183"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldCreateEntity(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "193",
+          "newValue": "194"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldGoToBonusRound()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "203",
+          "newValue": "204"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldRespawnQuickly(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "179",
+          "newValue": "180"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldScorePerRound()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "212",
+          "newValue": "213"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldSkipAutoScramble()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "223",
+          "newValue": "224"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::ShouldWaitToStartRecording()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "224",
+          "newValue": "225"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::StopWatchModeThink()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "183",
+          "newValue": "184"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::StopWatchShouldBeTimedWin()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "225",
+          "newValue": "226"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "47",
+          "newValue": "48"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::TimerMayExpire()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "165",
+          "newValue": "166"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::TournamentModeCanEndWithTimelimit()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "215",
+          "newValue": "216"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRoundBasedRules::WinSongName(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "237",
+          "newValue": "238"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ChangePlayerTeam(CBasePlayer*, char const*, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "115",
+          "newValue": "116"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ClientCommand(CBaseEntity*, CCommand const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "79",
+          "newValue": "80"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ClientDisconnected(edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "62",
+          "newValue": "63"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ClientSettingsChanged(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "80",
+          "newValue": "81"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::DeathNotice(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "83",
+          "newValue": "84"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::FPlayerCanTakeDamage(CBasePlayer*, CBaseEntity*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "64",
+          "newValue": "65"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::GetCaptureValueForPlayer(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "159",
+          "newValue": "160"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::GetGameDescription()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "59",
+          "newValue": "60"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::GetIndexedTeamName(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "113",
+          "newValue": "114"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::GetTeamID(CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "108",
+          "newValue": "109"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::GetTeamIndex(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "112",
+          "newValue": "113"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::HandleScrambleTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "173",
+          "newValue": "174"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::HandleSwitchTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "170",
+          "newValue": "171"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::IPointsForKill(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "81",
+          "newValue": "82"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::InitHUD(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "61",
+          "newValue": "62"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::IsTeamplay()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "57",
+          "newValue": "58"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::IsValidTeam(char const*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "114",
+          "newValue": "115"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PlayerCanHearChat(CBasePlayer*, CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "110",
+          "newValue": "111"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PlayerKilled(CBasePlayer*, CTakeDamageInfo const&)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "82",
+          "newValue": "83"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PlayerMayBlockPoint(CBasePlayer*, int, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "162",
+          "newValue": "163"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PlayerMayCapturePoint(CBasePlayer*, int, char*, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "161",
+          "newValue": "162"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PlayerRelationship(CBaseEntity*, CBaseEntity*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "109",
+          "newValue": "110"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PointsMayAlwaysBeBlocked()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "174",
+          "newValue": "175"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::PointsMayBeCaptured()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "163",
+          "newValue": "164"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::Precache()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "45",
+          "newValue": "46"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetDefaultPlayerTeam(CBasePlayer*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "116",
+          "newValue": "117"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetLastCapPointChanged(int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "164",
+          "newValue": "165"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetScrambleTeams(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "171",
+          "newValue": "172"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetStalemate(int, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "167",
+          "newValue": "168"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetSwitchTeams(bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "168",
+          "newValue": "169"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::SetWinningTeam(int, int, bool, bool, bool, bool)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "166",
+          "newValue": "167"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ShouldAutoAim(CBasePlayer*, edict_t*)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "65",
+          "newValue": "66"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ShouldScrambleTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "172",
+          "newValue": "173"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::ShouldSwitchTeams()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "169",
+          "newValue": "170"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::TeamMayCapturePoint(int, int)",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "160",
+          "newValue": "161"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::Think()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "47",
+          "newValue": "48"
+        },
+        {
+          "type": "vtable",
+          "name": "CTeamplayRules::TimerMayExpire()",
+          "library": "server",
+          "platform": "linux",
+          "oldValue": "165",
+          "newValue": "166"
         }
       ]
     },

@@ -8,6 +8,8 @@ Catalog snapshot:
 
 Among 54,716 TF2 and Classified entries with the same name and library, 54,206 have the same x64 value and 510 differ. Do not assume a TF2 signature is interchangeable with Classified; select the target game and build explicitly.
 
+The TF2 VTable catalog lists zero-based slots measured from the Linux x86 ELF binaries for the catalog build. The updater matches the class and complete method signature across builds. Windows slots require a corresponding Windows binary and are left blank in this catalog.
+
 ## Using the signatures
 
 Each record identifies a GameData key, a library (`engine` or `server`), and a platform-specific value. `@...` is a mangled ELF symbol name; `\xNN` values are byte patterns, with `\x2A` representing a one-byte wildcard. TF2 has separate `linux` (x86) and `linux64` values where available; Classified currently has Linux x64 only. The catalog page lets you search, filter, copy a value, and open its exact source line. Machine-readable catalogs are also available as [TF2 JSON](https://mrpanica.github.io/TF2-Gamedata/data/tf2.json) and [Classified JSON](https://mrpanica.github.io/TF2-Gamedata/data/tf2c.json); the original GameData files are [TF2 engine](tf2-function-signatures.game.engine.txt), [TF2 server](tf2-function-signatures.game.server.txt), [Classified engine](tf2c.binary.engine.txt), and [Classified server](tf2c.binary.server.txt).
