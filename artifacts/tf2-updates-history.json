@@ -1,8 +1,24 @@
 {
   "schemaVersion": 2,
-  "latestBuild": "26937503",
-  "updatedAt": "2026-11-28T21:13:12Z",
+  "latestBuild": "27245827",
+  "updatedAt": "2026-12-09T09:37:11Z",
   "updates": [
+    {
+      "buildId": "27245827",
+      "date": "2026-12-09T09:37:11Z",
+      "title": "Обновление TF2 (build 27245827)",
+      "description": "Синхронизация смещений и оффсетов после официального обновления Valve",
+      "stats": {
+        "signaturesCount": 61569,
+        "vtablesCount": 244740,
+        "classesCount": 3779,
+        "serverSignatures": 105124,
+        "engineSignatures": 15141,
+        "totalChanged": 120265
+      },
+      "sampleCount": 0,
+      "sampleChanges": []
+    },
     {
       "buildId": "26937503",
       "date": "2026-11-28T21:13:12Z",
